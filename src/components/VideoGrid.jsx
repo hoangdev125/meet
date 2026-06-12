@@ -92,15 +92,80 @@ export default function VideoGrid({
               </div>
             </div>
           )
-        ) : hasRemoteVideo ? (
-          /* Live Peer Video Frame (Partner's Feed) */
-          <div className="absolute inset-0 w-full h-full bg-black">
+        ) : (
+          /* Live Peer Video Frame (Partner's Feed) or Fallback Avatar */
+          <div className="absolute inset-0 w-full h-full bg-black flex items-center justify-center">
+            {/* Always render remote video for audio/video stream playback */}
             <video
               ref={remoteVideoRef}
               autoPlay
               playsInline
-              className="w-full h-full object-contain"
+              className={`w-full h-full object-contain ${hasRemoteVideo ? 'block' : 'hidden'}`}
             />
+
+            {/* Fallback Avatar Frame if Partner's Camera is disabled or remoteStream not active */}
+            {!hasRemoteVideo && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d1222]">
+                {/* Visual soundwave/mesh backdrop when remote is "talking" */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-indigo-600/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div className="flex flex-col items-center space-y-4 z-10">
+                  <div className="relative">
+                    {/* pulsing glow boundary if active */}
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 opacity-20 blur-xl scale-120 animate-pulse"></div>
+                    
+                    <div className="h-28 w-28 rounded-full bg-gradient-to-tr from-[#16223f] to-[#203460] border border-white/[0.1] flex items-center justify-center text-3xl font-extrabold text-indigo-300 relative shadow-2xl">
+                      {getInitials(partnerName)}
+                      
+                      {/* Status Indicator bottom right */}
+                      <span className={`absolute bottom-1 right-1 h-5 w-5 rounded-full border-2 border-[#0d1222] flex items-center justify-center ${
+                        partnerMicActive ? 'bg-emerald-500' : 'bg-red-500'
+                      }`}>
+                        {partnerMicActive ? (
+                          <span className="h-2 w-2 rounded-full bg-white animate-ping"></span>
+                        ) : (
+                          <MicOff className="h-2.5 w-2.5 text-white" />
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="text-center space-y-1">
+                    <h3 className="font-bold text-slate-200 tracking-wide text-sm flex items-center gap-1.5 justify-center">
+                      {role === 'teacher' ? (
+                        <>
+                          <User className="h-4 w-4 text-slate-400" />
+                          <span>Học sinh: {partnerName}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Award className="h-4 w-4 text-indigo-400" />
+                          <span>Giáo viên: {partnerName}</span>
+                        </>
+                      )}
+                    </h3>
+                    
+                    <span className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-slate-900/60 px-2.5 py-1 rounded-full border ${
+                      partnerMicActive 
+                        ? 'text-slate-400 border-white/[0.03]' 
+                        : 'text-red-400 border-red-500/15 bg-red-500/5'
+                    }`}>
+                      {partnerMicActive ? (
+                        <>
+                          <Volume2 className="h-3 w-3 text-slate-400 animate-pulse" />
+                          <span>Mic Đang Mở</span>
+                        </>
+                      ) : (
+                        <>
+                          <MicOff className="h-3 w-3 text-red-400" />
+                          <span>Mic Đang Tắt</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
             
             {/* Thẻ hiển thị Trạng thái tắt mic của đối phương */}
             {!partnerMicActive && (
@@ -112,74 +177,6 @@ export default function VideoGrid({
 
             {/* Bottom info badge */}
             <div className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-white/[0.05] text-slate-400 text-xs z-10">
-              <User className="h-3.5 w-3.5 animate-pulse text-indigo-400" />
-              <span>{partnerName}</span>
-            </div>
-          </div>
-        ) : (
-          /* Fallback Avatar Frame if Partner's Camera is disabled */
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0d1222]">
-            {/* Visual soundwave/mesh backdrop when remote is "talking" */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-indigo-600/5 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="flex flex-col items-center space-y-4 z-10">
-              <div className="relative">
-                {/* pulsing glow boundary if active */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 opacity-20 blur-xl scale-120 animate-pulse"></div>
-                
-                <div className="h-28 w-28 rounded-full bg-gradient-to-tr from-[#16223f] to-[#203460] border border-white/[0.1] flex items-center justify-center text-3xl font-extrabold text-indigo-300 relative shadow-2xl">
-                  {getInitials(partnerName)}
-                  
-                  {/* Status Indicator bottom right */}
-                  <span className={`absolute bottom-1 right-1 h-5 w-5 rounded-full border-2 border-[#0d1222] flex items-center justify-center ${
-                    partnerMicActive ? 'bg-emerald-500' : 'bg-red-500'
-                  }`}>
-                    {partnerMicActive ? (
-                      <span className="h-2 w-2 rounded-full bg-white animate-ping"></span>
-                    ) : (
-                      <MicOff className="h-2.5 w-2.5 text-white" />
-                    )}
-                  </span>
-                </div>
-              </div>
-
-              <div className="text-center space-y-1">
-                <h3 className="font-bold text-slate-200 tracking-wide text-sm flex items-center gap-1.5 justify-center">
-                  {role === 'teacher' ? (
-                    <>
-                      <User className="h-4 w-4 text-slate-400" />
-                      <span>Học sinh: {partnerName}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Award className="h-4 w-4 text-indigo-400" />
-                      <span>Giáo viên: {partnerName}</span>
-                    </>
-                  )}
-                </h3>
-                
-                <span className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-slate-900/60 px-2.5 py-1 rounded-full border ${
-                  partnerMicActive 
-                    ? 'text-slate-400 border-white/[0.03]' 
-                    : 'text-red-400 border-red-500/15 bg-red-500/5'
-                }`}>
-                  {partnerMicActive ? (
-                    <>
-                      <Volume2 className="h-3 w-3 text-slate-400 animate-pulse" />
-                      <span>Mic Đang Mở</span>
-                    </>
-                  ) : (
-                    <>
-                      <MicOff className="h-3 w-3 text-red-400" />
-                      <span>Mic Đang Tắt</span>
-                    </>
-                  )}
-                </span>
-              </div>
-            </div>
-
-            {/* Bottom info badge */}
-            <div className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-white/[0.05] text-slate-400 text-xs">
               <User className="h-3.5 w-3.5" />
               <span>{partnerName}</span>
             </div>
