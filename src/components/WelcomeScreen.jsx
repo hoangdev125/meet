@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Video, User, Hash, Presentation, ClipboardCheck, MessageSquare, ShieldAlert, ArrowRight } from 'lucide-react';
 
-export default function WelcomeScreen({ onJoinRoom }) {
-  const [name, setName] = useState('');
-  const [roomId, setRoomId] = useState('');
+export default function WelcomeScreen({ onJoinRoom, initialName = '', initialRoomId = '' }) {
+  const [name, setName] = useState(initialName);
+  const [roomId, setRoomId] = useState(initialRoomId);
   const [error, setError] = useState('');
 
   // Auto-format Room ID to xxx-yyyy-zzz
@@ -23,7 +23,7 @@ export default function WelcomeScreen({ onJoinRoom }) {
       setError('Vui lòng nhập tên của bạn để tiếp tục');
       return;
     }
-    
+
     if (role === 'teacher') {
       // Generate a random room ID for the teacher
       const chars = 'abcdefghijklmnopqrstuvwxyz';
@@ -59,9 +59,9 @@ export default function WelcomeScreen({ onJoinRoom }) {
             </span>
             NỀN TẢNG DẠY HỌC THẾ HỆ MỚI
           </div>
-          
+
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            EduMeet <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">1-1 Live</span>
+            HoangMeet <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"></span>
           </h1>
           <p className="text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
             Học tập tương tác trực tiếp với giáo viên qua âm thanh chất lượng cao, camera HD, bảng vẽ kỹ thuật số và báo cáo điểm danh tự động.
@@ -116,7 +116,7 @@ export default function WelcomeScreen({ onJoinRoom }) {
           <div className="w-full glassmorphism rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
             {/* Background highlight inside card */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl"></div>
-            
+
             <h2 className="text-2xl font-bold text-slate-100 tracking-tight flex items-center gap-2 mb-2">
               <Video className="h-6 w-6 text-indigo-400" />
               Vào lớp học ngay
@@ -183,11 +183,10 @@ export default function WelcomeScreen({ onJoinRoom }) {
                 <button
                   onClick={() => handleAction('student')}
                   disabled={!roomId}
-                  className={`w-full text-slate-100 rounded-xl py-3 px-4 font-semibold text-sm transition flex items-center justify-center gap-2 border ${
-                    roomId
-                      ? 'bg-slate-800 border-white/[0.08] hover:bg-slate-700/80 active:scale-[0.98]'
-                      : 'bg-slate-900/40 border-white/[0.02] text-slate-600 cursor-not-allowed'
-                  }`}
+                  className={`w-full text-slate-100 rounded-xl py-3 px-4 font-semibold text-sm transition flex items-center justify-center gap-2 border ${roomId
+                    ? 'bg-slate-800 border-white/[0.08] hover:bg-slate-700/80 active:scale-[0.98]'
+                    : 'bg-slate-900/40 border-white/[0.02] text-slate-600 cursor-not-allowed'
+                    }`}
                 >
                   Tham gia lớp học (Học sinh)
                 </button>
@@ -207,7 +206,7 @@ export default function WelcomeScreen({ onJoinRoom }) {
 
       {/* Footer footer-text */}
       <div className="mt-16 text-center text-slate-600 text-xs z-10 space-y-1">
-        <p>© 2026 EduMeet Inc. All rights reserved.</p>
+        <p>© 2026 HoangMeet Inc. All rights reserved.</p>
         <p>Hỗ trợ WebRTC chất lượng cao, bảng vẽ Canvas và xuất báo cáo tự động.</p>
       </div>
     </div>

@@ -32,7 +32,7 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
     if (!canvas) return;
     const context = canvas.getContext('2d');
     const rect = canvas.getBoundingClientRect();
-    
+
     const points = stroke.points;
     if (points.length < 2) return;
 
@@ -82,7 +82,7 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
     // Xử lý vẽ lại khi thay đổi kích thước
     const handleResize = () => {
       const parentRect = canvas.parentElement.getBoundingClientRect();
-      
+
       canvas.width = parentRect.width * 2;
       canvas.height = parentRect.height * 2;
       canvas.style.width = `${parentRect.width}px`;
@@ -134,7 +134,7 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
           } else if (data.type === 'stroke') {
             // Thêm nét vẽ vào mảng bộ nhớ đệm
             allStrokesRef.current.push(data);
-            
+
             // Chỉ vẽ lên màn hình nếu nét vẽ này là của đối phương gửi tới
             if (data.senderId !== currentUserId) {
               drawStrokeOnCanvas(data);
@@ -168,7 +168,7 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
 
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
-    
+
     // Chuẩn hóa tọa độ từ 0 đến 1 để đồng bộ trên mọi tỷ lệ màn hình
     const x = (clientX - rect.left) / rect.width;
     const y = (clientY - rect.top) / rect.height;
@@ -195,7 +195,7 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
 
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
-    
+
     const x = (clientX - rect.left) / rect.width;
     const y = (clientY - rect.top) / rect.height;
 
@@ -243,7 +243,7 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
       const canvas = canvasRef.current;
       const context = canvas.getContext('2d');
       context.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       allStrokesRef.current = [];
 
       try {
@@ -262,7 +262,7 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
     const canvas = canvasRef.current;
     const dataUrl = canvas.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = `edumeet-whiteboard-${Date.now()}.png`;
+    link.download = `HoangMeet-whiteboard-${Date.now()}.png`;
     link.href = dataUrl;
     link.click();
   };
@@ -286,11 +286,10 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
                 setIsEraser(false);
               }}
               style={{ backgroundColor: c.hex }}
-              className={`h-6 w-6 rounded-full transition relative flex items-center justify-center border ${
-                !isEraser && color === c.hex
+              className={`h-6 w-6 rounded-full transition relative flex items-center justify-center border ${!isEraser && color === c.hex
                   ? 'border-white scale-110 shadow-lg'
                   : 'border-white/10 hover:scale-105'
-              }`}
+                }`}
               title={c.name}
             >
               {!isEraser && color === c.hex && (
@@ -305,11 +304,10 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
           {/* Eraser */}
           <button
             onClick={() => setIsEraser(!isEraser)}
-            className={`p-2 rounded-xl border transition flex items-center gap-1.5 text-xs font-semibold ${
-              isEraser
+            className={`p-2 rounded-xl border transition flex items-center gap-1.5 text-xs font-semibold ${isEraser
                 ? 'bg-indigo-600 border-indigo-500 text-white'
                 : 'bg-[#0b0f19] border-white/[0.05] text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-            }`}
+              }`}
             title="Tẩy xóa"
           >
             <Eraser className="h-4 w-4" />
@@ -353,14 +351,14 @@ export default function Whiteboard({ roomId, currentUserId, onClose }) {
       {/* Canvas Area */}
       <div className="grow w-full bg-white relative cursor-crosshair">
         {/* Helper grid background lines */}
-        <div 
+        <div
           className="absolute inset-0 pointer-events-none opacity-[0.03]"
           style={{
             backgroundImage: 'radial-gradient(#000 10%, transparent 10%)',
             backgroundSize: '20px 20px'
           }}
         ></div>
-        
+
         <canvas
           ref={canvasRef}
           onMouseDown={startDrawing}
