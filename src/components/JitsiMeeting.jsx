@@ -13,7 +13,7 @@ const JitsiMeeting = ({ roomName, userName, onLeave }) => {
     // Các tùy chọn cấu hình phòng họp
     const domain = 'meet.jit.si'; // Server Jitsi công cộng
     const options = {
-      roomName: roomName, // Tên phòng
+      roomName: (roomName || '').toLowerCase().replace(/\s+/g, '-'), // Tên phòng (ép chữ thường, bỏ cách)
       width: '100%',
       height: '100%',
       parentNode: jitsiContainerRef.current, // Nhúng vào thẻ div local
