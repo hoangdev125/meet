@@ -154,7 +154,17 @@ export default function App() {
         const callerCandidatesCollection = collection(roomDocRef, 'callerCandidates');
 
         // Khi tìm thấy các ICE candidate của Giáo viên, lưu lên Firestore
-         const roomWithOffer = {
+        pc.onicecandidate = (event) => {
+          if (event.candidate) {
+            addDoc(callerCandidatesCollection, event.candidate.toJSON());
+          }
+        };
+
+        // Tạo SDP Offer
+        const offerDescription = await pc.createOffer();
+        await pc.setLocalDescription(offerDescription);
+
+        const roomWithOffer = {
           offer: {
             type: offerDescription.type,
             sdp: offerDescription.sdp,
